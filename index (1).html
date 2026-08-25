@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ارزیابی آمادگی واحد برای اتوماسیون هوشمند</title>
+<meta name="description" content="فرم ارزیابی آمادگی واحدهای شرکت برای پیاده‌سازی اتوماسیون مبتنی بر هوش مصنوعی">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="rail" id="rail" aria-hidden="true">
+  <div class="rail-track"></div>
+  <div class="rail-fill" id="railFill"></div>
+  <div class="rail-ticks" id="railTicks"></div>
+</div>
+
+<main class="stage">
+
+  <!-- Landing -->
+  <section class="screen" id="screen-landing" data-active="true">
+    <div class="card card--wide">
+      <p class="eyebrow">جلسه ارزیابی آمادگی سازمانی</p>
+      <h1 class="landing-title">آمادگی واحد شما برای اتوماسیون هوشمند</h1>
+      <p class="landing-body">
+        این فرم کوتاه به شما کمک می‌کند وضعیت واحد خودتان را از نظر پتانسیل اتوماسیون،
+        محدودیت‌ها، وابستگی به تصمیم انسانی، و اولویت سازمانی مشخص کنید.
+        لازم نیست چیزی درباره‌ی هوش مصنوعی بدانید — فقط کار روزمره‌ی واحدتان را توصیف کنید.
+      </p>
+      <ul class="landing-points">
+        <li>در حدود ۵ تا ۸ دقیقه زمان می‌برد</li>
+        <li>سؤال به سؤال پیش می‌روید و هر زمان می‌توانید برگردید</li>
+        <li>در پایان، خلاصه‌ای از وضعیت واحد شما نمایش داده می‌شود</li>
+      </ul>
+      <button class="btn btn--primary" id="btnStart">شروع فرم</button>
+    </div>
+  </section>
+
+  <!-- Question screen template (rendered dynamically) -->
+  <section class="screen" id="screen-question">
+    <div class="card">
+      <div class="q-meta">
+        <span class="eyebrow" id="qSection">—</span>
+        <span class="q-count" id="qCount">۰۱ / ۰۱</span>
+      </div>
+      <span class="badge badge--supervisor" id="qSupervisorBadge" hidden>ویژه سرپرست واحد</span>
+      <h2 class="q-title" id="qTitle"></h2>
+      <p class="q-help" id="qHelp"></p>
+      <div class="q-body" id="qBody"></div>
+      <p class="q-error" id="qError" hidden>لطفاً پیش از ادامه، پاسخ این سؤال را مشخص کنید.</p>
+    </div>
+    <nav class="nav">
+      <button class="btn btn--ghost" id="btnPrev">سؤال قبلی</button>
+      <button class="btn btn--primary" id="btnNext">سؤال بعدی</button>
+    </nav>
+  </section>
+
+  <!-- Finish -->
+  <section class="screen" id="screen-finish">
+    <div class="card card--wide">
+      <p class="eyebrow">پایان ارزیابی</p>
+      <h1 class="landing-title">متشکریم — پاسخ‌های شما ثبت شد</h1>
+      <p class="landing-body" id="finishSummaryText"></p>
+
+      <div class="score-grid" id="scoreGrid"></div>
+
+      <div class="finish-actions">
+        <button class="btn btn--primary" id="btnDownload">دانلود پاسخ‌ها (JSON)</button>
+        <button class="btn btn--ghost" id="btnAgain">ثبت پاسخ واحد دیگر</button>
+      </div>
+      <p class="submit-status" id="submitStatus"></p>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
